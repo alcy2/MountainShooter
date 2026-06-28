@@ -188,7 +188,7 @@ def play_game():
         player.update()
         player.draw(screen)
 
-        # fases a cada 30 saltos
+        # fases a cada 30 jump's
         target_level = level
         if score >= 120:
             pygame.mixer.music.stop()
@@ -288,7 +288,7 @@ def game_over_screen(score):
 
 def champion_screen():
     try:
-        champ_bg = pygame.image.load(resource_path("assets/images/gameplay_bg_lvl5.png")).convert()
+        champ_bg = pygame.image.load(resource_path("assets/images/champion.png")).convert()
         champ_bg = pygame.transform.scale(champ_bg, (WIDTH, HEIGHT))
     except pygame.error:
         champ_bg = pygame.Surface((WIDTH, HEIGHT))
@@ -332,7 +332,7 @@ def champion_screen():
         pulse_scale = 1.0 + math.sin(pulse_timer) * 0.08
 
         draw_text("CHAMPION!", font_title, GOLD, screen, WIDTH // 2, 220)
-        draw_text("You conquered Level 5!", font_menu, WHITE, screen, WIDTH // 2, 330)
+        draw_text("You have reached the end!", font_menu, WHITE, screen, WIDTH // 2, 330)
 
         pulse_color = (
             int(155 + math.sin(pulse_timer * 2) * 100),
